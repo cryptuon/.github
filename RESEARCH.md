@@ -19,7 +19,7 @@ Cryptuon Research turns protocol research into open-source code. Each project in
 | **Reference implementation** | You have a paper or specification. We build the reproducible implementation in the open, with your review of how faithful it is. |
 | **Replication and evaluation** | You measure one of our claims (throughput, compression ratio, latency, safety property) and publish the result, including negative results. |
 | **Student project or thesis** | A scoped problem from the list below, mentoring from the maintainers, and your name on the work. See the [mentorship programme](https://github.com/orgs/cryptuon/discussions/1). |
-| **Sponsored research** | A foundation, DAO or protocol team funds a research track with milestones and acceptance tests. This is arranged as consulting with Dipankar Sarkar personally, not with Cryptuon Research, which has no company or legal entity ([details](https://www.cryptuon.com/solutions/sponsored-research-engineering/)). The results are published as MIT-licensed open source, and sponsorship buys no roadmap priority or governance weight. |
+| **Sponsored research** | A foundation, DAO or protocol team funds a research track with milestones and acceptance tests. This is arranged as consulting with Dipankar Sarkar personally ([dipankar.co](https://www.dipankar.co)), not with Cryptuon Research, which has no company or legal entity. The results are published as MIT-licensed open source, and sponsorship buys no roadmap priority or governance weight. |
 
 ## What we commit to
 
