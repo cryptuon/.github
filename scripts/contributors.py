@@ -50,7 +50,7 @@ def main():
         if not r["archived"] and not r["fork"]
     ]
     maintainers = {m["login"] for m in get(f"/orgs/{ORG}/members")}
-    people = defaultdict(lambda: {"commits": 0, "prs": 0, "repos": set()})
+    people = defaultdict(lambda: {"commits": 0, "merged": 0, "open": 0, "repos": set()})
 
     for repo in sorted(repos):
         for c in get(f"/repos/{ORG}/{repo}/contributors"):
@@ -63,17 +63,23 @@ def main():
             user = pr["user"]
             if is_bot(user["login"], user.get("type", "")):
                 continue
-            if pr["state"] == "closed" and not pr.get("merged_at"):
+            if pr.get("merged_at"):
+                key = "merged"
+            elif pr["state"] == "open":
+                key = "open"
+            else:
                 continue
             p = people[user["login"]]
-            p["prs"] += 1
+            p[key] += 1
             p["repos"].add(repo)
 
     def tile(login, size):
         p = people[login]
         bits = []
-        if p["prs"]:
-            bits.append(f"{p['prs']} PR{'s' if p['prs'] != 1 else ''}")
+        if p["merged"]:
+            bits.append(f"{p['merged']} merged PR{'s' if p['merged'] != 1 else ''}")
+        if p["open"]:
+            bits.append(f"{p['open']} open PR{'s' if p['open'] != 1 else ''}")
         if p["commits"]:
             bits.append(f"{p['commits']} commit{'s' if p['commits'] != 1 else ''}")
         title = f"{login}: {', '.join(bits)} in {', '.join(sorted(p['repos']))}"
@@ -82,7 +88,9 @@ def main():
             f'<img src="https://github.com/{login}.png?size={size * 2}" width="{size}" height="{size}" alt="{login}"></a>'
         )
 
-    rank = lambda login: (-(people[login]["prs"] * 10 + people[login]["commits"]), login.lower())
+    def rank(login):
+        p = people[login]
+        return (-(p["merged"] * 10 + p["open"] * 3 + p["commits"]), login.lower())
     community = sorted((l for l in people if l not in maintainers), key=rank)
     core = sorted((l for l in people if l in maintainers), key=rank)
 
@@ -97,7 +105,8 @@ def main():
             f"<p>{wall[0]}</p>",
             f"<sub>{len(community)} community contributor{'s' if len(community) != 1 else ''} across "
             f"{len(repos)} repositories · maintained by {' '.join(tile(l, 20) for l in core)} · "
-            '<a href="https://github.com/cryptuon/.github/blob/main/CONTRIBUTORS.md">full list</a> · updated weekly</sub>',
+            '<a href="https://github.com/cryptuon/.github/blob/main/CONTRIBUTORS.md">full list</a> · updated weekly · '
+            "two merged PRs earn an invitation to the contributors team</sub>",
             END,
         ]
     )
@@ -116,10 +125,11 @@ def main():
         "Generated weekly by `scripts/contributors.py`; don't edit by hand.",
         "",
         "Want to be on this list? Pick an issue from the [roadmap board](https://github.com/orgs/cryptuon/projects/1) "
-        "and read [CONTRIBUTING.md](CONTRIBUTING.md).",
+        "and read [CONTRIBUTING.md](CONTRIBUTING.md). After **two merged pull requests** you're invited to the "
+        "`contributors` team, with triage access across the public repositories.",
         "",
-        "| | contributor | pull requests | commits | repositories |",
-        "|---|---|---|---|---|",
+        "| | contributor | merged PRs | open PRs | commits | repositories |",
+        "|---|---|---|---|---|---|",
     ]
     for login in community + core:
         p = people[login]
@@ -127,7 +137,7 @@ def main():
         repo_links = ", ".join(f"[{r}](https://github.com/{ORG}/{r})" for r in sorted(p["repos"]))
         lines.append(
             f'| <img src="https://github.com/{login}.png?size=48" width="24" height="24" alt=""> '
-            f"| [{login}](https://github.com/{login}){role} | {p['prs']} | {p['commits']} | {repo_links} |"
+            f"| [{login}](https://github.com/{login}){role} | {p['merged']} | {p['open']} | {p['commits']} | {repo_links} |"
         )
     (ROOT / "CONTRIBUTORS.md").write_text("\n".join(lines) + "\n")
     print(f"{len(community)} community, {len(core)} maintainers, {len(repos)} repos")

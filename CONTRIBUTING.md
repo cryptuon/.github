@@ -62,6 +62,12 @@ Every pull request gets a review from the maintainer. Contributors are credited 
 
 Pull requests written with the help of a coding agent are welcome. You are responsible for the change: read it, understand it, run the tests, and be ready to answer review questions about it. Mention in the PR that an agent helped.
 
+## Becoming a regular contributor
+
+Everyone with a merged or open pull request appears on the [contributors wall](CONTRIBUTORS.md), which updates weekly.
+
+After **two merged pull requests**, we'll invite you to the `contributors` team. It gives you triage access across the public repositories: you can label, assign and close issues, you get a first look at new `agent-ready` work, and you're asked to review RFCs. Write access to a repository is separate. It comes later, from sustained ownership of one project, and release credentials always stay with the maintainers. Team members who have been inactive for six months are thanked and removed, and are welcome back any time.
+
 ## Mentorship
 
 If you'd like ongoing guidance while you contribute, see the [Open Source Mentorship Programme](https://github.com/orgs/cryptuon/discussions/1).
