@@ -43,6 +43,7 @@ These come from the projects themselves. Each is a starting point for a conversa
 | Synthetic media detection | Does an ensemble of independently operated detectors fail less correlatedly than a single vendor, and how should incentives handle adversarial content and collusion? | [dfpn](https://github.com/cryptuon/dfpn) |
 | Verifiable inference | How can a requester check that a decentralized network actually ran the model it was paid to run, at acceptable cost? | [solanalm](https://github.com/cryptuon/solanalm) |
 | Chain data compression | What compression ratios do dictionary-based methods achieve on a public, representative chain-data corpus, and how does that trade against retrieval latency? | [blockchain-compression](https://github.com/cryptuon/blockchain-compression), [solanavault](https://github.com/cryptuon/solanavault) |
+| Game mechanism design | Does a geometrically rising per-message fee make a fair puzzle game for both human and AI-agent solvers, and what does commit-reveal cost against answer copying at payout time? | [sarpoy](https://github.com/cryptuon/sarpoy) |
 | DePIN incentives | Which subsidy schedules get a physical-infrastructure network past bootstrapping without collapsing once the subsidy ends? | [streamsync](https://github.com/cryptuon/streamsync), [solanalm](https://github.com/cryptuon/solanalm) |
 
 Our existing papers and write-ups are at [cryptuon.com/research](https://www.cryptuon.com/research/).
