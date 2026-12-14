@@ -84,6 +84,10 @@ If you want to work on one of the open research questions behind these projects 
 
 Please do **not** report security vulnerabilities in public issues or discussions. This matters more than usual here: several projects handle signing keys, escrowed funds or trading credentials. Use private vulnerability reporting instead: open the repository's **Security** tab and choose **Report a vulnerability**. Only the maintainers can see the report, and we will work with you on a fix and a coordinated disclosure. If that isn't possible, email [contact@cryptuon.com](mailto:contact@cryptuon.com).
 
+## AI-driven security audits
+
+We invite AI-driven security audits of any Cryptuon project: AI review and audit agents, and AI-driven fuzzing or formal tools. Before any project goes to mainnet, open AI audits of its release candidate are a launch gate, alongside an independent human audit. If your audit finds something exploitable, report it privately first (Security tab, **Report a vulnerability**); once it's fixed, publish the full report in the repository's `audits/` folder with the tool or agent, version, scope, commit and findings. Every finding gets a public issue and a triage outcome, and valid findings count as contributions.
+
 ## Questions
 
 Ask in the repository's **Q&A** discussions, or in the [organization Q&A](https://github.com/orgs/cryptuon/discussions/categories/q-a) for anything that spans projects.
