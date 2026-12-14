@@ -66,6 +66,10 @@ Pull requests written with the help of a coding agent are welcome. You are respo
 
 If you'd like ongoing guidance while you contribute, see the [Open Source Mentorship Programme](https://github.com/orgs/cryptuon/discussions/1).
 
+## Research collaborations
+
+If you want to work on one of the open research questions behind these projects (a paper, a thesis, a replication of one of our claims), see [RESEARCH.md](RESEARCH.md).
+
 ## Security issues
 
 Please do **not** report security vulnerabilities in public issues or discussions. This matters more than usual here: several projects handle signing keys, escrowed funds or trading credentials. Use private vulnerability reporting instead: open the repository's **Security** tab and choose **Report a vulnerability**. Only the maintainers can see the report, and we will work with you on a fix and a coordinated disclosure. If that isn't possible, email [contact@cryptuon.com](mailto:contact@cryptuon.com).

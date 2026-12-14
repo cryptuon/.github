@@ -54,4 +54,18 @@ Every open issue across these projects is on one **[public roadmap board](https:
 
 The papers behind the protocols, with write-ups at [cryptuon.com/research](https://www.cryptuon.com/research): *Towards Universal Atomic Composability* (cross-rollup atomic transactions), *Generalised DePIN Protocol*, *FairFlow Protocol* (MEV mitigation), *Decentralized Deepfake Detection Network* and *Centralized Intermediation in a Decentralized Web3 Economy*. Benchmarks and comparison guides go out on [Cryptuon Insights](https://www.cryptuon.com/blog) ([RSS](https://www.cryptuon.com/rss.xml)).
 
+### Research collaborations
+
+We work with academic groups, students, protocol teams and independent researchers on the open questions our projects raise: co-authored papers, reference implementations of your paper, replications of our claims, thesis projects and sponsored research tracks. Code is MIT, preprints are open access, negative results get published, and there are no tokens involved.
+
+| open question | project |
+|---|---|
+| Which atomicity guarantees survive rollups with different finality and sequencers? | [tesseract](https://github.com/cryptuon/tesseract) |
+| How much parallel-EVM speedup holds on real mainnet traces? | [zig-evm](https://github.com/cryptuon/zig-evm) |
+| Can Solidity semantics be preserved on Solana's account model, and tested differentially? | [solscript](https://github.com/cryptuon/solscript) |
+| How secure is zkTLS resolution of prediction markets against a motivated adversary? | [mentat](https://github.com/cryptuon/mentat) |
+| Do independent detector ensembles fail less correlatedly than one vendor? | [dfpn](https://github.com/cryptuon/dfpn) |
+
+The full list, formats and terms are in **[RESEARCH.md](https://github.com/cryptuon/.github/blob/main/RESEARCH.md)**. Start a conversation in the **[research collaborations discussion](https://github.com/orgs/cryptuon/discussions/3)** or at [contact@cryptuon.com](mailto:contact@cryptuon.com).
+
 <sub>Cryptuon Ltd · Scotland, United Kingdom · <a href="mailto:contact@cryptuon.com">contact@cryptuon.com</a></sub>
