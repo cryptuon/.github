@@ -4,7 +4,7 @@ Thanks for your interest. This guide applies to every repository in the [cryptuo
 
 ## Who runs this
 
-**Cryptuon Research is a community-driven open-source project.** There is no Cryptuon Limited or any other company behind it, and it has no legal entity or legal affiliations. The projects are maintained in the open by their contributors. As the community grows, a DAO will be formed to steward them, and any decision about taking a project to mainnet will be made by community consensus.
+**Cryptuon Research is a community-driven open-source project.** There is no Cryptuon Limited or any other company behind it, and it has no legal entity or legal affiliations. The projects are maintained in the open by their contributors. As the community grows, a DAO will be formed to steward them, and any decision about taking a project to mainnet will be made by community consensus, under the [community ownership charter](CHARTER.md) ([RFC #7](https://github.com/orgs/cryptuon/discussions/7)).
 
 ## Pick an issue
 

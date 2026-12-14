@@ -1,6 +1,6 @@
 # Cryptuon Research community ownership and tokenomics charter
 
-Status: **RFC, open for community comment** ([discussion](https://github.com/orgs/cryptuon/discussions)). It becomes binding only once the community adopts it. Nothing here is an offer, a sale, or a promise of value.
+Status: **RFC, open for community comment** ([discussion #7](https://github.com/orgs/cryptuon/discussions/7)). It becomes binding only once the community adopts it. Nothing here is an offer, a sale, or a promise of value.
 
 ## Who decides
 Cryptuon Research is a community-driven open-source project. There is no Cryptuon Limited or any other company,

@@ -80,6 +80,6 @@ The full list, formats and terms are in **[RESEARCH.md](https://github.com/crypt
 
 ### Community owned
 
-**Cryptuon Research is a community-driven open-source project.** There is no Cryptuon Limited or any other company behind it, and it has no legal entity or legal affiliations. The projects are maintained in the open by their contributors. As the community grows, a DAO will be formed to steward them, and any decision about taking a project to mainnet will be made by community consensus.
+**Cryptuon Research is a community-driven open-source project.** There is no Cryptuon Limited or any other company behind it, and it has no legal entity or legal affiliations. The projects are maintained in the open by their contributors. As the community grows, a DAO will be formed to steward them, and any decision about taking a project to mainnet will be made by community consensus, under the [community ownership charter](https://github.com/cryptuon/.github/blob/main/CHARTER.md) ([RFC #7](https://github.com/orgs/cryptuon/discussions/7)).
 
 <sub>Cryptuon Research · community-driven open source · <a href="mailto:contact@cryptuon.com">contact@cryptuon.com</a></sub>
