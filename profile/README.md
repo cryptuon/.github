@@ -48,7 +48,7 @@ All projects: **[cryptuon.com/projects](https://www.cryptuon.com/projects)** · 
 
 ### Contribute
 
-Every open issue across these projects is on one **[public roadmap board](https://github.com/orgs/cryptuon/projects/1)**, with a priority and a size. Issues labelled `good first issue` are small and self-contained. Issues labelled `agent-ready` name the files involved and say when the work is done. Start with **[CONTRIBUTING.md](https://github.com/cryptuon/.github/blob/main/CONTRIBUTING.md)**, ask in **[Discussions](https://github.com/orgs/cryptuon/discussions)**, and see the **[mentorship programme](https://github.com/orgs/cryptuon/discussions)** if you'd like guidance while you contribute.
+Every open issue across these projects is on one **[public roadmap board](https://github.com/orgs/cryptuon/projects/1)**, with a priority and a size. Issues labelled `good first issue` are small and self-contained. Issues labelled `agent-ready` name the files involved and say when the work is done. Start with **[CONTRIBUTING.md](https://github.com/cryptuon/.github/blob/main/CONTRIBUTING.md)**, ask in **[Discussions](https://github.com/orgs/cryptuon/discussions)**, and see the **[mentorship programme](https://github.com/orgs/cryptuon/discussions/1)** if you'd like guidance while you contribute.
 
 ### Research
 

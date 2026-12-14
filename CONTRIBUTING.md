@@ -64,7 +64,7 @@ Pull requests written with the help of a coding agent are welcome. You are respo
 
 ## Mentorship
 
-If you'd like ongoing guidance while you contribute, see the Open Source Mentorship Programme in the [organization discussions](https://github.com/orgs/cryptuon/discussions/categories/announcements).
+If you'd like ongoing guidance while you contribute, see the [Open Source Mentorship Programme](https://github.com/orgs/cryptuon/discussions/1).
 
 ## Security issues
 
