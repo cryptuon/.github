@@ -42,7 +42,9 @@ Shares are set per project in its launch spec, within these bounds.
 ## 4. The maintainer under the same rules
 Dipankar Sarkar, as maintainer, earns **only through the contributor pool, under exactly the same formula,
 vesting and caps as every other contributor**. There is no founder allocation, no carve-out and no separate
-vesting. The same applies to every maintainer and core contributor. ## 5. Anti-dump design
+vesting. The same applies to every maintainer and core contributor.
+
+Paid work that any contributor does outside the community, for example the consulting Dipankar Sarkar offers personally, is separate from Cryptuon Research. It earns no extra allocation, no governance weight and no roadmap priority. ## 5. Anti-dump design
 - **Vesting for everyone in the contributor pool:** 12-month cliff after mainnet, then linear over 36 months.
   Identical for maintainer and community.
 - **Per-contributor cap** (e.g. no single address or person above 5% of total supply via the contributor pool).
