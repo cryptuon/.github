@@ -66,7 +66,7 @@ The papers behind the protocols, with write-ups at [cryptuon.com/research](https
 
 ### Research collaborations
 
-We work with academic groups, students, protocol teams and independent researchers on the open questions our projects raise: co-authored papers, reference implementations of your paper, replications of our claims, thesis projects and sponsored research tracks. Code is MIT, preprints are open access, negative results get published, and there are no tokens involved.
+We work with academic groups, students, protocol teams and independent researchers on the open questions our projects raise: co-authored papers, reference implementations of your paper, replications of our claims, thesis projects and sponsored research tracks. Code is MIT, preprints are open access, negative results get published, and nothing is sold.
 
 | open question | project |
 |---|---|
@@ -78,4 +78,8 @@ We work with academic groups, students, protocol teams and independent researche
 
 The full list, formats and terms are in **[RESEARCH.md](https://github.com/cryptuon/.github/blob/main/RESEARCH.md)**. Start a conversation in the **[research collaborations discussion](https://github.com/orgs/cryptuon/discussions/3)** or at [contact@cryptuon.com](mailto:contact@cryptuon.com).
 
-<sub>Cryptuon Ltd · Scotland, United Kingdom · <a href="mailto:contact@cryptuon.com">contact@cryptuon.com</a></sub>
+### Community owned
+
+**Cryptuon Research is a community-driven open-source project.** There is no Cryptuon Limited or any other company behind it, and it has no legal entity or legal affiliations. The projects are maintained in the open by their contributors. As the community grows, a DAO will be formed to steward them, and any decision about taking a project to mainnet will be made by community consensus.
+
+<sub>Cryptuon Research · community-driven open source · <a href="mailto:contact@cryptuon.com">contact@cryptuon.com</a></sub>

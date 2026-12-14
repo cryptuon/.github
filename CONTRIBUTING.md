@@ -2,6 +2,10 @@
 
 Thanks for your interest. This guide applies to every repository in the [cryptuon](https://github.com/cryptuon) organization. Where a repository has its own CONTRIBUTING.md, that one takes precedence for anything repository-specific.
 
+## Who runs this
+
+**Cryptuon Research is a community-driven open-source project.** There is no Cryptuon Limited or any other company behind it, and it has no legal entity or legal affiliations. The projects are maintained in the open by their contributors. As the community grows, a DAO will be formed to steward them, and any decision about taking a project to mainnet will be made by community consensus.
+
 ## Pick an issue
 
 All open work is on the public roadmap board: **https://github.com/orgs/cryptuon/projects/1**

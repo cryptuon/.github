@@ -1,5 +1,7 @@
 # Research collaborations
 
+**Cryptuon Research is a community-driven open-source project.** There is no Cryptuon Limited or any other company behind it, and it has no legal entity or legal affiliations. The projects are maintained in the open by their contributors. As the community grows, a DAO will be formed to steward them, and any decision about taking a project to mainnet will be made by community consensus.
+
 Cryptuon Research turns protocol research into open-source code. Each project in this organization started from a paper or a precise research question, and most of them still have open questions that a paper, a thesis or a careful benchmark could settle. We'd like to work on those with other people.
 
 ## Who this is for
@@ -25,7 +27,7 @@ Cryptuon Research turns protocol research into open-source code. Each project in
 - **Open results.** Preprints are open access. Every number in a paper can be regenerated from a script, a pinned toolchain and recorded seeds in the repository.
 - **Negative results get published.** If the evaluation shows the idea doesn't work, that goes in the write-up.
 - **Credit.** Authorship follows contribution, agreed at the start. Code contributors are credited in release notes.
-- **No tokens.** Collaborations don't involve token allocations, airdrops or investment of any kind.
+- **Nothing for sale.** Collaborations don't involve buying or selling tokens, or investment of any kind. Cryptuon Research has no company or legal entity; if a project ever moves to mainnet with a token, that is decided by community consensus under public, published rules.
 
 ## Open problems
 
