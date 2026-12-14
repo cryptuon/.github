@@ -28,23 +28,23 @@ Our paper *Towards Universal Atomic Composability* was recognised by a16z Crypto
 
 | project | what it does |
 |---|---|
-| **[polybot](https://github.com/cryptuon/polybot)** | Open-source automated trading for Polymarket, Kalshi and other prediction markets. |
-| **[zig-evm](https://github.com/cryptuon/zig-evm)** | An embeddable EVM in Zig with wave-based parallel transaction execution. |
-| **[solscript](https://github.com/cryptuon/solscript)** | Write Solidity, deploy to Solana: a compiler that emits native Solana programs. |
-| **[tesseract](https://github.com/cryptuon/tesseract)** | Atomic swaps across Ethereum rollups, the implementation of our composability research. |
+| **[polybot](https://github.com/cryptuon/polybot)** | AI-agent trading on prediction markets: Polymarket data, paper trading and a guarded MCP server. |
+| **[zig-evm](https://github.com/cryptuon/zig-evm)** | An embeddable EVM in Zig exploring Block-STM parallel execution, with a C ABI and Python/Rust bindings. |
+| **[solscript](https://github.com/cryptuon/solscript)** | Write Solidity, deploy to Solana: a compiler that turns Solidity contracts into Anchor programs, with an LSP. |
+| **[tesseract](https://github.com/cryptuon/tesseract)** | Cross-rollup atomic swap coordination for Ethereum L2s, the implementation of our composability research. |
 
 ### Open source we maintain
 
 | area | projects |
 |---|---|
 | **Compilers and VMs** | **[solscript](https://github.com/cryptuon/solscript)** (Solidity → Solana) · **[stxscript](https://github.com/cryptuon/stxscript)** (TypeScript-style → Clarity on Stacks) · **[zig-evm](https://github.com/cryptuon/zig-evm)** (parallel EVM in Zig) |
-| **Cross-chain and validators** | **[tesseract](https://github.com/cryptuon/tesseract)** (cross-rollup atomic swaps) · **[switchboard](https://github.com/cryptuon/switchboard)** (cross-chain state sync via Solana) · **[nklave](https://github.com/cryptuon/nklave)** (slashing-proof signing boundary for PoS validators) · **[streamsync](https://github.com/cryptuon/streamsync)** (decentralized Solana indexing) |
-| **Prediction markets and trading** | **[polybot](https://github.com/cryptuon/polybot)** (Polymarket and Kalshi trading) · **[mentat](https://github.com/cryptuon/mentat)** (AI-native prediction markets resolved by zkTLS) · **[mobymarket](https://github.com/cryptuon/mobymarket)** (private, large-size DeFi trading) · **[dgbit](https://github.com/cryptuon/dgbit)** (Bybit backtesting and execution) |
-| **Solana protocols** | **[njord](https://github.com/cryptuon/njord)** (on-chain affiliate escrow) · **[solanavault](https://github.com/cryptuon/solanavault)** (compressed storage network) · **[solanalm](https://github.com/cryptuon/solanalm)** (LLM inference and federated learning) · **[sarpoy](https://github.com/cryptuon/sarpoy)** (puzzle arena with on-chain prize pools) |
+| **Cross-chain and validators** | **[tesseract](https://github.com/cryptuon/tesseract)** (cross-rollup atomic swaps) · **[switchboard](https://github.com/cryptuon/switchboard)** (cross-chain state sync via Solana) · **[nklave](https://github.com/cryptuon/nklave)** (remote signer that refuses slashable validator signatures) · **[streamsync](https://github.com/cryptuon/streamsync)** (decentralized Solana indexing) |
+| **Prediction markets and trading** | **[polybot](https://github.com/cryptuon/polybot)** (AI-agent prediction-market trading) · **[mentat](https://github.com/cryptuon/mentat)** (AI-drafted prediction markets, zkTLS resolution in development) · **[mobymarket](https://github.com/cryptuon/mobymarket)** (institutional DeFi execution research) · **[dgbit](https://github.com/cryptuon/dgbit)** (Bybit backtesting and execution) |
+| **Solana protocols** | **[njord](https://github.com/cryptuon/njord)** (on-chain affiliate escrow) · **[solanavault](https://github.com/cryptuon/solanavault)** (storage network for Solana block history) · **[solanalm](https://github.com/cryptuon/solanalm)** (LLM inference and federated learning) · **[sarpoy](https://github.com/cryptuon/sarpoy)** (puzzle arena with on-chain prize pools) |
 | **AI and content integrity** | **[dfpn](https://github.com/cryptuon/dfpn)** (decentralized deepfake detection) |
-| **Primitives and data** | **[commit-reveal](https://github.com/cryptuon/commit-reveal)** (commit-reveal with Schnorr proofs, zero-dependency Python) · **[blockchain-compression](https://github.com/cryptuon/blockchain-compression)** (lossless compression for chain data, in Rust) · **[datamgmtnode](https://github.com/cryptuon/datamgmtnode)** (enterprise data sharing over EVM and Gun) · **[evmore](https://github.com/cryptuon/evmore)** (mineable proof-of-work ERC-20) |
+| **Primitives and data** | **[commit-reveal](https://github.com/cryptuon/commit-reveal)** (commit-reveal with Schnorr proofs, zero-dependency Python) · **[blockchain-compression](https://github.com/cryptuon/blockchain-compression)** (lossless compression for Solana data, in Rust) · **[datamgmtnode](https://github.com/cryptuon/datamgmtnode)** (enterprise data sharing over a DHT with EVM audit anchoring) · **[evmore](https://github.com/cryptuon/evmore)** (mineable proof-of-work ERC-20) |
 
-All projects: **[cryptuon.com/projects](https://www.cryptuon.com/projects)** · MIT.
+Most projects are alpha or research prototypes; each README has a current status section. All projects: **[cryptuon.com/projects](https://www.cryptuon.com/projects)** · MIT.
 
 ### Contribute
 
