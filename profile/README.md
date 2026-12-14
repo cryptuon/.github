@@ -50,6 +50,15 @@ All projects: **[cryptuon.com/projects](https://www.cryptuon.com/projects)** · 
 
 Every open issue across these projects is on one **[public roadmap board](https://github.com/orgs/cryptuon/projects/1)**, with a priority and a size. Issues labelled `good first issue` are small and self-contained. Issues labelled `agent-ready` name the files involved and say when the work is done. Start with **[CONTRIBUTING.md](https://github.com/cryptuon/.github/blob/main/CONTRIBUTING.md)**, ask in **[Discussions](https://github.com/orgs/cryptuon/discussions)**, and see the **[mentorship programme](https://github.com/orgs/cryptuon/discussions/1)** if you'd like guidance while you contribute.
 
+#### Contributors wall
+
+Everyone who has opened a pull request or landed a commit in a Cryptuon project:
+
+<!-- contributors:start -->
+<p><a href="https://github.com/abhicris" title="abhicris: 8 PRs, 4 commits in blockchain-compression, commit-reveal, datamgmtnode, solscript, tesseract, zig-evm"><img src="https://github.com/abhicris.png?size=112" width="56" height="56" alt="abhicris"></a> <a href="https://github.com/Furox-Art" title="Furox-Art: 1 PR in polybot"><img src="https://github.com/Furox-Art.png?size=112" width="56" height="56" alt="Furox-Art"></a></p>
+<sub>2 community contributors across 21 repositories · maintained by <a href="https://github.com/dipankar" title="dipankar: 517 commits in .github, blockchain-compression, commit-reveal, datamgmtnode, dfpn, dgbit, evmore, mentat, mobymarket, njord, nklave, polybot, sarpoy, solanalm, solanavault, solscript, streamsync, stxscript, switchboard, tesseract, zig-evm"><img src="https://github.com/dipankar.png?size=40" width="20" height="20" alt="dipankar"></a> · <a href="https://github.com/cryptuon/.github/blob/main/CONTRIBUTORS.md">full list</a> · updated weekly</sub>
+<!-- contributors:end -->
+
 ### Research
 
 The papers behind the protocols, with write-ups at [cryptuon.com/research](https://www.cryptuon.com/research): *Towards Universal Atomic Composability* (cross-rollup atomic transactions), *Generalised DePIN Protocol*, *FairFlow Protocol* (MEV mitigation), *Decentralized Deepfake Detection Network* and *Centralized Intermediation in a Decentralized Web3 Economy*. Benchmarks and comparison guides go out on [Cryptuon Insights](https://www.cryptuon.com/blog) ([RSS](https://www.cryptuon.com/rss.xml)).
