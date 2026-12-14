@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Build the contributors wall for the Cryptuon org profile.
 
-Collects everyone who has landed a commit in, or opened a pull request against
-(open or merged), any public, non-archived, non-fork repository in the org.
+Collects everyone who has landed a commit in, opened a pull request against
+(open or merged), or reported an issue on any public non-fork repository in the
+org, archived ones included.
 Writes CONTRIBUTORS.md and rewrites the block between the contributors markers
 in profile/README.md. Standard library only; needs GITHUB_TOKEN (or GH_TOKEN).
 """
@@ -39,26 +40,41 @@ def get(path):
     return out
 
 
-def is_bot(login, kind):
-    return kind == "Bot" or login.endswith("[bot]") or login in {"github-actions", "dependabot"}
+# Commits whose email isn't linked to a GitHub account show up as anonymous contributors.
+# Map the ones we know to their GitHub login so they're credited.
+EMAIL_ALIASES = {
+    "abhishek@kcolbchain.com": "abhicris",
+}
+
+
+def is_bot(login, kind=""):
+    login = (login or "").lower()
+    return kind == "Bot" or login.endswith("[bot]") or login.endswith("-bot") or login in {
+        "github-actions",
+        "dependabot",
+    }
+
+
+def plural(n, word):
+    return f"{n} {word}{'s' if n != 1 else ''}"
 
 
 def main():
-    repos = [
-        r["name"]
+    repos = {
+        r["name"]: r["archived"]
         for r in get(f"/orgs/{ORG}/repos?type=public")
-        if not r["archived"] and not r["fork"]
-    ]
+        if not r["fork"]
+    }
     maintainers = {m["login"] for m in get(f"/orgs/{ORG}/members")}
-    people = defaultdict(lambda: {"commits": 0, "merged": 0, "open": 0, "repos": set()})
+    people = defaultdict(lambda: {"commits": 0, "merged": 0, "open": 0, "issues": 0, "repos": set()})
 
     for repo in sorted(repos):
-        for c in get(f"/repos/{ORG}/{repo}/contributors"):
-            if is_bot(c["login"], c.get("type", "")):
+        for c in get(f"/repos/{ORG}/{repo}/contributors?anon=1"):
+            login = c.get("login") or EMAIL_ALIASES.get((c.get("email") or "").lower())
+            if not login or is_bot(login, c.get("type", "")) or is_bot(c.get("name")):
                 continue
-            p = people[c["login"]]
-            p["commits"] += c["contributions"]
-            p["repos"].add(repo)
+            people[login]["commits"] += c["contributions"]
+            people[login]["repos"].add(repo)
         for pr in get(f"/repos/{ORG}/{repo}/pulls?state=all"):
             user = pr["user"]
             if is_bot(user["login"], user.get("type", "")):
@@ -69,47 +85,58 @@ def main():
                 key = "open"
             else:
                 continue
-            p = people[user["login"]]
-            p[key] += 1
-            p["repos"].add(repo)
+            people[user["login"]][key] += 1
+            people[user["login"]]["repos"].add(repo)
+        for issue in get(f"/repos/{ORG}/{repo}/issues?state=all"):
+            user = issue["user"]
+            if "pull_request" in issue or is_bot(user["login"], user.get("type", "")):
+                continue
+            people[user["login"]]["issues"] += 1
+            people[user["login"]]["repos"].add(repo)
+
+    def summary(login):
+        p = people[login]
+        bits = [
+            plural(p["merged"], "merged PR") if p["merged"] else "",
+            plural(p["open"], "open PR") if p["open"] else "",
+            plural(p["commits"], "commit") if p["commits"] else "",
+            plural(p["issues"], "issue") if p["issues"] else "",
+        ]
+        return f"{login}: {', '.join(b for b in bits if b)} in {', '.join(sorted(p['repos']))}"
 
     def tile(login, size):
-        p = people[login]
-        bits = []
-        if p["merged"]:
-            bits.append(f"{p['merged']} merged PR{'s' if p['merged'] != 1 else ''}")
-        if p["open"]:
-            bits.append(f"{p['open']} open PR{'s' if p['open'] != 1 else ''}")
-        if p["commits"]:
-            bits.append(f"{p['commits']} commit{'s' if p['commits'] != 1 else ''}")
-        title = f"{login}: {', '.join(bits)} in {', '.join(sorted(p['repos']))}"
         return (
-            f'<a href="https://github.com/{login}" title="{title}">'
+            f'<a href="https://github.com/{login}" title="{summary(login)}">'
             f'<img src="https://github.com/{login}.png?size={size * 2}" width="{size}" height="{size}" alt="{login}"></a>'
         )
 
     def rank(login):
         p = people[login]
-        return (-(p["merged"] * 10 + p["open"] * 3 + p["commits"]), login.lower())
-    community = sorted((l for l in people if l not in maintainers), key=rank)
+        return (-(p["merged"] * 10 + p["open"] * 3 + p["commits"] + p["issues"] * 2), login.lower())
+
+    def codes(login):
+        p = people[login]
+        return p["commits"] or p["merged"] or p["open"]
+
+    builders = sorted((l for l in people if l not in maintainers and codes(l)), key=rank)
+    reporters = sorted((l for l in people if l not in maintainers and not codes(l)), key=rank)
     core = sorted((l for l in people if l in maintainers), key=rank)
 
-    wall = []
-    if community:
-        wall.append(" ".join(tile(l, 56) for l in community))
+    lines = [START]
+    if builders:
+        lines.append("<p>" + " ".join(tile(l, 56) for l in builders) + "</p>")
     else:
-        wall.append("<i>Your avatar goes here.</i> Pick an issue from the roadmap and open a pull request.")
-    block = "\n".join(
-        [
-            START,
-            f"<p>{wall[0]}</p>",
-            f"<sub>{len(community)} community contributor{'s' if len(community) != 1 else ''} across "
-            f"{len(repos)} repositories · maintained by {' '.join(tile(l, 20) for l in core)} · "
-            '<a href="https://github.com/cryptuon/.github/blob/main/CONTRIBUTORS.md">full list</a> · updated weekly · '
-            "two merged PRs earn an invitation to the contributors team</sub>",
-            END,
-        ]
+        lines.append("<p><i>Your avatar goes here.</i> Pick an issue from the roadmap and open a pull request.</p>")
+    if reporters:
+        lines.append("<p><sub>Thanks also to everyone who reported issues:</sub><br>" + " ".join(tile(l, 32) for l in reporters) + "</p>")
+    lines.append(
+        f"<sub>{plural(len(builders), 'code contributor')} and {plural(len(reporters), 'issue reporter')} across "
+        f"{len(repos)} repositories · maintained by {' '.join(tile(l, 20) for l in core)} · "
+        '<a href="https://github.com/cryptuon/.github/blob/main/CONTRIBUTORS.md">full list</a> · updated weekly · '
+        "two merged PRs earn an invitation to the contributors team</sub>"
     )
+    lines.append(END)
+    block = "\n".join(lines)
 
     text = README.read_text()
     if START not in text or END not in text:
@@ -118,29 +145,44 @@ def main():
     _, tail = rest.split(END, 1)
     README.write_text(head + block + tail)
 
-    lines = [
+    def repo_links(login):
+        return ", ".join(
+            f"[{r}](https://github.com/{ORG}/{r})" + (" (archived)" if repos.get(r) else "")
+            for r in sorted(people[login]["repos"])
+        )
+
+    def row(login, role=""):
+        p = people[login]
+        return (
+            f'| <img src="https://github.com/{login}.png?size=48" width="24" height="24" alt=""> '
+            f"| [{login}](https://github.com/{login}){role} | {p['merged']} | {p['open']} | {p['commits']} | {p['issues']} | {repo_links(login)} |"
+        )
+
+    header = [
+        "| | contributor | merged PRs | open PRs | commits | issues | repositories |",
+        "|---|---|---|---|---|---|---|",
+    ]
+    out = [
         "# Contributors",
         "",
-        "Everyone who has landed a commit in, or opened a pull request against, a public Cryptuon Research repository. "
-        "Generated weekly by `scripts/contributors.py`; don't edit by hand.",
+        "Everyone who has landed a commit in, opened a pull request against, or reported an issue on a public "
+        "Cryptuon Research repository, including archived ones. Generated weekly by `scripts/contributors.py`; "
+        "don't edit by hand.",
         "",
         "Want to be on this list? Pick an issue from the [roadmap board](https://github.com/orgs/cryptuon/projects/1) "
         "and read [CONTRIBUTING.md](CONTRIBUTING.md). After **two merged pull requests** you're invited to the "
         "`contributors` team, with triage access across the public repositories.",
         "",
-        "| | contributor | merged PRs | open PRs | commits | repositories |",
-        "|---|---|---|---|---|---|",
+        "## Code contributors",
+        "",
+        *header,
+        *(row(l) for l in builders),
     ]
-    for login in community + core:
-        p = people[login]
-        role = " (maintainer)" if login in maintainers else ""
-        repo_links = ", ".join(f"[{r}](https://github.com/{ORG}/{r})" for r in sorted(p["repos"]))
-        lines.append(
-            f'| <img src="https://github.com/{login}.png?size=48" width="24" height="24" alt=""> '
-            f"| [{login}](https://github.com/{login}){role} | {p['merged']} | {p['open']} | {p['commits']} | {repo_links} |"
-        )
-    (ROOT / "CONTRIBUTORS.md").write_text("\n".join(lines) + "\n")
-    print(f"{len(community)} community, {len(core)} maintainers, {len(repos)} repos")
+    if reporters:
+        out += ["", "## Issue reporters", "", *header, *(row(l) for l in reporters)]
+    out += ["", "## Maintainers", "", *header, *(row(l, " (maintainer)") for l in core)]
+    (ROOT / "CONTRIBUTORS.md").write_text("\n".join(out) + "\n")
+    print(f"{len(builders)} code contributors, {len(reporters)} issue reporters, {len(core)} maintainers, {len(repos)} repos")
 
 
 if __name__ == "__main__":
