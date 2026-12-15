@@ -70,7 +70,7 @@ Pull requests written with the help of a coding agent are welcome. You are respo
 
 Everyone with a merged or open pull request appears on the [contributors wall](CONTRIBUTORS.md), which updates weekly.
 
-After **two merged pull requests**, we'll invite you to the `contributors` team. It gives you triage access across the public repositories: you can label, assign and close issues, you get a first look at new `agent-ready` work, and you're asked to review RFCs. Write access to a repository is separate. It comes later, from sustained ownership of one project, and release credentials always stay with the maintainers. Team members who have been inactive for six months are thanked and removed, and are welcome back any time.
+After **four merged pull requests**, we'll invite you to the `contributors` team. (The first three outside members were invited earlier, at the maintainers' discretion; from then on, four merged pull requests is the bar.) It gives you triage access across the public repositories: you can label, assign and close issues, you get a first look at new `agent-ready` work, and you're asked to review RFCs. Write access to a repository is separate. It comes later, from sustained ownership of one project, and release credentials always stay with the maintainers. Team members who have been inactive for six months are thanked and removed, and are welcome back any time.
 
 ## Mentorship
 
