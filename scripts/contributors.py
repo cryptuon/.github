@@ -133,7 +133,7 @@ def main():
         f"<sub>{plural(len(builders), 'code contributor')} and {plural(len(reporters), 'issue reporter')} across "
         f"{len(repos)} repositories · maintained by {' '.join(tile(l, 20) for l in core)} · "
         '<a href="https://github.com/cryptuon/.github/blob/main/CONTRIBUTORS.md">full list</a> · updated weekly · '
-        "two merged PRs earn an invitation to the contributors team</sub>"
+        "four merged PRs earn an invitation to the contributors team</sub>"
     )
     lines.append(END)
     block = "\n".join(lines)
@@ -170,7 +170,7 @@ def main():
         "don't edit by hand.",
         "",
         "Want to be on this list? Pick an issue from the [roadmap board](https://github.com/orgs/cryptuon/projects/1) "
-        "and read [CONTRIBUTING.md](CONTRIBUTING.md). After **two merged pull requests** you're invited to the "
+        "and read [CONTRIBUTING.md](CONTRIBUTING.md). After **four merged pull requests** you're invited to the "
         "`contributors` team, with triage access across the public repositories.",
         "",
         "## Code contributors",
