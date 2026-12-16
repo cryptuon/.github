@@ -55,6 +55,30 @@ def is_bot(login, kind=""):
     }
 
 
+def is_flagged(login):
+    """True if GitHub hides the account from search, as it does for flagged
+    (spam-restricted) users. Those accounts are left off the wall."""
+    import time, urllib.error, urllib.parse
+    url = "https://api.github.com/search/users?" + urllib.parse.urlencode({"q": "user:" + login})
+    for attempt in range(3):
+        req = urllib.request.Request(url, headers={"Accept": "application/vnd.github+json"})
+        if TOKEN:
+            req.add_header("Authorization", f"Bearer {TOKEN}")
+        try:
+            with urllib.request.urlopen(req) as resp:
+                time.sleep(2.1)  # search API: 30 requests a minute
+                return json.load(resp).get("total_count", 0) == 0
+        except urllib.error.HTTPError as e:
+            if e.code == 422:
+                time.sleep(2.1)
+                return True
+            if e.code in (403, 429) and attempt < 2:
+                time.sleep(61)
+                continue
+            raise
+    return False
+
+
 def plural(n, word):
     return f"{n} {word}{'s' if n != 1 else ''}"
 
@@ -93,6 +117,11 @@ def main():
                 continue
             people[user["login"]]["issues"] += 1
             people[user["login"]]["repos"].add(repo)
+
+    for login in [l for l in people if l not in maintainers]:
+        if is_flagged(login):
+            print(f"{login}: hidden by GitHub (flagged), left off the wall")
+            del people[login]
 
     def summary(login):
         p = people[login]
