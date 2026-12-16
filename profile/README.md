@@ -46,6 +46,19 @@ Our paper *Towards Universal Atomic Composability* was recognised by a16z Crypto
 
 Most projects are alpha or research prototypes; each README has a current status section. All projects: **[cryptuon.com/projects](https://www.cryptuon.com/projects)** · MIT.
 
+### Use them from Claude Code or Codex
+
+Four projects are also Claude Code and Codex plugins, served straight from their repositories, with skills grounded in each project's real commands and a `doctor` command that checks your setup:
+
+| plugin | install | what the agent can do |
+|---|---|---|
+| **polybot** | `claude plugin marketplace add cryptuon/polybot && claude plugin install polybot@polybot` | Analyse markets and paper-trade through the MCP server. Shadow mode and human approval are forced on, and agents never approve trades or touch keys. |
+| **solscript** | `claude plugin marketplace add cryptuon/solscript && claude plugin install solscript@solscript` | Write and review SolScript, and port Solidity contracts. Never deploys or signs. |
+| **stxscript** | `claude plugin marketplace add cryptuon/stxscript && claude plugin install stxscript@stxscript` | Write StxScript and review the generated Clarity. |
+| **dgbit** | `claude plugin marketplace add cryptuon/dgbit && claude plugin install dgbit@dgbit` | Write strategies, backtest them and review the results. Backtests only; any order needs your explicit confirmation. |
+
+In Codex, use `codex plugin marketplace add cryptuon/<repo>` and then `codex plugin add <repo>@<repo>`. Each repository's `llms.txt` and AGENTS.md cover other agents.
+
 ### Contribute
 
 Every open issue across these projects is on one **[public roadmap board](https://github.com/orgs/cryptuon/projects/1)**, with a priority and a size. Issues labelled `good first issue` are small and self-contained. Issues labelled `agent-ready` name the files involved and say when the work is done. Start with **[CONTRIBUTING.md](https://github.com/cryptuon/.github/blob/main/CONTRIBUTING.md)**, ask in **[Discussions](https://github.com/orgs/cryptuon/discussions)**, and see the **[mentorship programme](https://github.com/orgs/cryptuon/discussions/1)** if you'd like guidance while you contribute.
