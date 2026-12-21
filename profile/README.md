@@ -65,6 +65,8 @@ Every open issue across these projects is on one **[public roadmap board](https:
 
 #### Contributors wall
 
+Shipped a merged PR here? Add yourself to the [talent hub](https://github.com/cryptuon/talent) so clients and employers can find your work.
+
 Everyone who has opened a pull request or landed a commit in a Cryptuon project:
 
 <!-- contributors:start -->
