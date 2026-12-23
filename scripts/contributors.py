@@ -2,8 +2,8 @@
 """Build the contributors wall for the Cryptuon org profile.
 
 Collects everyone who has landed a commit in, opened a pull request against
-(open or merged), or reported an issue on any public non-fork repository in the
-org, archived ones included.
+(open or merged) on any public non-fork repository in the org, archived ones
+included. Issue counts are shown for contributors, but issue-only reporters are not listed.
 Writes CONTRIBUTORS.md and rewrites the block between the contributors markers
 in profile/README.md. Standard library only; needs GITHUB_TOKEN (or GH_TOKEN).
 """
@@ -89,7 +89,7 @@ def main():
         for r in get(f"/orgs/{ORG}/repos?type=public")
         if not r["fork"]
     }
-    maintainers = {m["login"] for m in get(f"/orgs/{ORG}/members")}
+    maintainers = {m["login"] for m in get(f"/orgs/{ORG}/members?role=admin")}  # owners only; contributors-team members stay on the wall
     people = defaultdict(lambda: {"commits": 0, "merged": 0, "open": 0, "issues": 0, "repos": set()})
 
     for repo in sorted(repos):
@@ -148,7 +148,6 @@ def main():
         return p["commits"] or p["merged"] or p["open"]
 
     builders = sorted((l for l in people if l not in maintainers and codes(l)), key=rank)
-    reporters = sorted((l for l in people if l not in maintainers and not codes(l)), key=rank)
     core = sorted((l for l in people if l in maintainers), key=rank)
 
     lines = [START]
@@ -156,10 +155,8 @@ def main():
         lines.append("<p>" + " ".join(tile(l, 56) for l in builders) + "</p>")
     else:
         lines.append("<p><i>Your avatar goes here.</i> Pick an issue from the roadmap and open a pull request.</p>")
-    if reporters:
-        lines.append("<p><sub>Thanks also to everyone who reported issues:</sub><br>" + " ".join(tile(l, 32) for l in reporters) + "</p>")
     lines.append(
-        f"<sub>{plural(len(builders), 'code contributor')} and {plural(len(reporters), 'issue reporter')} across "
+        f"<sub>{plural(len(builders), 'code contributor')} across "
         f"{len(repos)} repositories · maintained by {' '.join(tile(l, 20) for l in core)} · "
         '<a href="https://github.com/cryptuon/.github/blob/main/CONTRIBUTORS.md">full list</a> · updated weekly · '
         "four merged PRs earn an invitation to the contributors team</sub>"
@@ -194,7 +191,7 @@ def main():
     out = [
         "# Contributors",
         "",
-        "Everyone who has landed a commit in, opened a pull request against, or reported an issue on a public "
+        "Everyone who has landed a commit in or opened a pull request against a public "
         "Cryptuon Research repository, including archived ones. Generated weekly by `scripts/contributors.py`; "
         "don't edit by hand.",
         "",
@@ -207,11 +204,9 @@ def main():
         *header,
         *(row(l) for l in builders),
     ]
-    if reporters:
-        out += ["", "## Issue reporters", "", *header, *(row(l) for l in reporters)]
     out += ["", "## Maintainers", "", *header, *(row(l, " (maintainer)") for l in core)]
     (ROOT / "CONTRIBUTORS.md").write_text("\n".join(out) + "\n")
-    print(f"{len(builders)} code contributors, {len(reporters)} issue reporters, {len(core)} maintainers, {len(repos)} repos")
+    print(f"{len(builders)} code contributors, {len(core)} maintainers, {len(repos)} repos")
 
 
 if __name__ == "__main__":
