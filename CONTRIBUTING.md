@@ -26,13 +26,13 @@ Labels tell you how ready an issue is for outside help:
 | `benchmark` | Measure a performance or compression claim reproducibly, or correct it. |
 | `integration` | Connects a project to another Cryptuon project or to an outside tool. A good second issue once you know one codebase. |
 
-Not sure where to begin? The org profile groups open issues into tracks (compilers and VMs, Rust infrastructure, Python, benchmarks, curated lists) and suggests a second project that shares code or skills with your first: see [Pick a track](https://github.com/cryptuon).
+Not sure where to begin? Pick one of eight **tracks**, the kinds of work people get hired for (Solana programs, EVM and protocol, compilers, AI agents, trading, security, data and infrastructure, developer advocacy). Each has a `track:` label and a discussion with starter issues: see [ways to contribute](notes/contributing-paths.md).
 
 Some issues are deliberately left without these labels. They usually need a decision from the maintainers, access to deployment keys, or a protocol design choice.
 
 Before you start:
 
-1. **Comment on the issue to claim it**, so nobody duplicates the work. If you go quiet for a couple of weeks, someone else may pick it up.
+1. **Comment on the issue to claim it.** We assign it to you, so nobody duplicates the work. If you go quiet for a couple of weeks, someone else may pick it up. Claimed issues stay with people: coding agents we run don't take an issue someone has claimed.
 2. If the issue is unclear, or you want to take a different approach, ask in the issue first.
 3. For larger changes, new features or protocol changes, open a discussion in the repository's **Ideas** category before writing code.
 
@@ -73,6 +73,8 @@ Pull requests written with the help of a coding agent are welcome. You are respo
 
 - Everyone with a merged or open pull request appears on the contributors wall on the [organization page](https://github.com/cryptuon) and in [CONTRIBUTORS.md](CONTRIBUTORS.md), and contributors are credited in release notes.
 - Once you have a merged pull request, you can add yourself to [Cryptuon talent](https://github.com/cryptuon/talent) ([how to join](https://github.com/cryptuon/talent/blob/main/JOINING.md)). Your page links your merged pull requests.
+- Integrations, listings, protocol reviews and research count too; see the [credit table](notes/contributing-paths.md#credit).
+- Every pull request gets a review: we aim for a first response within 48 hours and to merge small, green pull requests the same day.
 - Want your work to count for more? Read [Standing out as a Cryptuon contributor](STANDING-OUT.md).
 
 ## Becoming a regular contributor

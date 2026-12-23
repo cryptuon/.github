@@ -57,7 +57,7 @@ Four projects are also Claude Code and Codex plugins, served straight from their
 | **stxscript** | `claude plugin marketplace add cryptuon/stxscript && claude plugin install stxscript@stxscript` | Write StxScript and review the generated Clarity. |
 | **dgbit** | `claude plugin marketplace add cryptuon/dgbit && claude plugin install dgbit@dgbit` | Write strategies, backtest them and review the results. Backtests only; any order needs your explicit confirmation. |
 
-In Codex, use `codex plugin marketplace add cryptuon/<repo>` and then `codex plugin add <repo>@<repo>`. Each repository's `llms.txt` and AGENTS.md cover other agents.
+Or add all four at once: `claude plugin marketplace add cryptuon/.github`, then `claude plugin install <name>@cryptuon`. In Codex, use `codex plugin marketplace add cryptuon/<repo>` and then `codex plugin add <repo>@<repo>`. Each repository's `llms.txt` and AGENTS.md cover other agents.
 
 ### Contribute
 
@@ -65,13 +65,20 @@ Every open issue across these projects is on one **[public roadmap board](https:
 
 #### Pick a track
 
-Choose the kind of work you like, then take a `good first issue` in that track:
+Tracks are the kinds of work people get hired for. Each has a `track:` label and a discussion that explains the role and where to start; your merged work in a track is what you link from your [talent](https://github.com/cryptuon/talent) page. All eight, with credit rules and other ways in: **[ways to contribute](https://github.com/cryptuon/.github/blob/main/notes/contributing-paths.md)**.
 
-- **Compilers and VMs** (Rust, Python, Zig): [solscript, stxscript and zig-evm](https://github.com/search?q=repo%3Acryptuon%2Fsolscript+repo%3Acryptuon%2Fstxscript+repo%3Acryptuon%2Fzig-evm+is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22&type=issues)
-- **Rust infrastructure**: [blockchain-compression, solanavault, streamsync, nklave, dfpn and mobymarket](https://github.com/search?q=repo%3Acryptuon%2Fblockchain-compression+repo%3Acryptuon%2Fsolanavault+repo%3Acryptuon%2Fstreamsync+repo%3Acryptuon%2Fnklave+repo%3Acryptuon%2Fdfpn+repo%3Acryptuon%2Fmobymarket+is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22&type=issues)
-- **Python: agents, data and protocols**: [polybot, dgbit, mentat, datamgmtnode, commit-reveal, solanalm and tesseract](https://github.com/search?q=repo%3Acryptuon%2Fpolybot+repo%3Acryptuon%2Fdgbit+repo%3Acryptuon%2Fmentat+repo%3Acryptuon%2Fdatamgmtnode+repo%3Acryptuon%2Fcommit-reveal+repo%3Acryptuon%2Fsolanalm+repo%3Acryptuon%2Ftesseract+is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22&type=issues)
-- **Benchmarks**: measure a performance or compression claim reproducibly, or correct it: [`benchmark` issues](https://github.com/search?q=org%3Acryptuon+is%3Aissue+is%3Aopen+label%3Abenchmark&type=issues)
-- **No code: curated lists**: add a project you know to one of our four awesome lists: [list issues](https://github.com/search?q=repo%3Acryptuon%2Fawesome-validator-key-security+repo%3Acryptuon%2Fawesome-evm-implementations+repo%3Acryptuon%2Fawesome-cross-chain-interoperability+repo%3Acryptuon%2Fawesome-smart-contract-languages+is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22&type=issues)
+| track | projects |
+|---|---|
+| **[Solana program engineer](https://github.com/search?q=org%3Acryptuon+is%3Aissue+is%3Aopen+label%3A%22track%3A+solana-programs%22&type=issues)** | mentat, njord, dfpn, switchboard, solanavault, sarpoy |
+| **[EVM and protocol engineer](https://github.com/search?q=org%3Acryptuon+is%3Aissue+is%3Aopen+label%3A%22track%3A+evm-protocol%22&type=issues)** | zig-evm, tesseract, evmore |
+| **[Compiler and language engineer](https://github.com/search?q=org%3Acryptuon+is%3Aissue+is%3Aopen+label%3A%22track%3A+compilers%22&type=issues)** | solscript, stxscript |
+| **[AI agent engineer](https://github.com/search?q=org%3Acryptuon+is%3Aissue+is%3Aopen+label%3A%22track%3A+ai-agents%22&type=issues)** | polybot, mentat, solanalm, commit-reveal |
+| **[Prediction-market and trading engineer](https://github.com/search?q=org%3Acryptuon+is%3Aissue+is%3Aopen+label%3A%22track%3A+trading%22&type=issues)** | polybot, dgbit, mobymarket |
+| **[Validator and security engineer](https://github.com/search?q=org%3Acryptuon+is%3Aissue+is%3Aopen+label%3A%22track%3A+security%22&type=issues)** | nklave, commit-reveal, `security` issues everywhere |
+| **[Data and infrastructure engineer](https://github.com/search?q=org%3Acryptuon+is%3Aissue+is%3Aopen+label%3A%22track%3A+data-infra%22&type=issues)** | blockchain-compression, solanavault, streamsync, datamgmtnode |
+| **[Developer advocate and technical writer](https://github.com/search?q=org%3Acryptuon+is%3Aissue+is%3Aopen+label%3A%22track%3A+devrel%22&type=issues)** | docs, tutorials, demos and listings across every project (no code needed) |
+
+Know Solana, EVM or validator internals? A **[protocol review](https://github.com/cryptuon/.github/issues/new?template=protocol_review.yml)** that finds where we differ from the spec counts as a contribution.
 
 #### Finished one? Try a second project
 

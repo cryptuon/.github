@@ -1,0 +1,70 @@
+{
+  "name": "cryptuon",
+  "description": "Cryptuon Research's open-source crypto tools for coding agents: each plugin is served from the project's own repository, with skills grounded in its real commands and a doctor command that checks your setup.",
+  "owner": {
+    "name": "Cryptuon Research",
+    "url": "https://github.com/cryptuon"
+  },
+  "plugins": [
+    {
+      "name": "polybot",
+      "source": {
+        "source": "github",
+        "repo": "cryptuon/polybot"
+      },
+      "description": "Analyse Polymarket prediction markets and paper-trade through PolyBot's guarded MCP server: shadow mode by default, human approval for anything live, and an audit log of every agent action.",
+      "homepage": "https://github.com/cryptuon/polybot",
+      "category": "finance",
+      "tags": [
+        "prediction-markets",
+        "paper-trading",
+        "mcp"
+      ]
+    },
+    {
+      "name": "dgbit",
+      "source": {
+        "source": "github",
+        "repo": "cryptuon/dgbit"
+      },
+      "description": "Write dgbit trading strategies, backtest them offline on Bybit candles, and review the results for the backtester's known biases. Backtest-only: the skills never place orders or read exchange keys.",
+      "homepage": "https://github.com/cryptuon/dgbit",
+      "category": "finance",
+      "tags": [
+        "trading",
+        "backtesting",
+        "crypto"
+      ]
+    },
+    {
+      "name": "solscript",
+      "source": {
+        "source": "github",
+        "repo": "cryptuon/solscript"
+      },
+      "description": "Write Solidity-syntax contracts that SolScript compiles to Anchor programs for Solana, check them with the solscript CLI, and review the generated Anchor code for the compiler's known gaps. Localnet and devnet only.",
+      "homepage": "https://github.com/cryptuon/solscript",
+      "category": "development",
+      "tags": [
+        "solana",
+        "solidity",
+        "compiler"
+      ]
+    },
+    {
+      "name": "stxscript",
+      "source": {
+        "source": "github",
+        "repo": "cryptuon/stxscript"
+      },
+      "description": "Write StxScript (.stx) contracts, transpile them to Clarity for Stacks, and review the generated Clarity against StxScript's known gaps before anything is deployed.",
+      "homepage": "https://github.com/cryptuon/stxscript",
+      "category": "development",
+      "tags": [
+        "stacks",
+        "clarity",
+        "transpiler"
+      ]
+    }
+  ]
+}

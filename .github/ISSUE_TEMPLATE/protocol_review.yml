@@ -1,0 +1,40 @@
+name: Protocol review
+description: Tell us where a program, gas rule, signing policy or protocol step doesn't match the spec or how the chain actually behaves.
+title: "Protocol review: "
+labels: ["protocol-review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reviewing. If what you found is **exploitable** (funds, keys or slashing at risk), stop here and use private vulnerability reporting in the repository's Security tab instead.
+  - type: input
+    id: project
+    attributes:
+      label: Project
+      description: Which Cryptuon project (and file or instruction, if you know it)?
+      placeholder: e.g. zig-evm src/opcodes/sstore.zig, or njord create_challenge
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What the spec or chain does
+      description: Link the EIP, SIMD, Anchor or client source, or the spec section, and quote the relevant part.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What the project does instead
+      description: Point at the code and describe the difference. A failing test or reproduction is ideal but not required.
+    validations:
+      required: true
+  - type: dropdown
+    id: confidence
+    attributes:
+      label: How sure are you?
+      options:
+        - I checked it against the spec and the code
+        - I think so, but please double-check
+    validations:
+      required: true
