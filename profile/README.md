@@ -63,6 +63,28 @@ In Codex, use `codex plugin marketplace add cryptuon/<repo>` and then `codex plu
 
 Every open issue across these projects is on one **[public roadmap board](https://github.com/orgs/cryptuon/projects/1)**, with a priority and a size. Issues labelled `good first issue` are small and self-contained. Issues labelled `agent-ready` name the files involved and say when the work is done. Start with **[CONTRIBUTING.md](https://github.com/cryptuon/.github/blob/main/CONTRIBUTING.md)**, ask in **[Discussions](https://github.com/orgs/cryptuon/discussions)**, and see the **[mentorship programme](https://github.com/orgs/cryptuon/discussions/1)** if you'd like guidance while you contribute.
 
+#### Pick a track
+
+Choose the kind of work you like, then take a `good first issue` in that track:
+
+- **Compilers and VMs** (Rust, Python, Zig): [solscript, stxscript and zig-evm](https://github.com/search?q=repo%3Acryptuon%2Fsolscript+repo%3Acryptuon%2Fstxscript+repo%3Acryptuon%2Fzig-evm+is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22&type=issues)
+- **Rust infrastructure**: [blockchain-compression, solanavault, streamsync, nklave, dfpn and mobymarket](https://github.com/search?q=repo%3Acryptuon%2Fblockchain-compression+repo%3Acryptuon%2Fsolanavault+repo%3Acryptuon%2Fstreamsync+repo%3Acryptuon%2Fnklave+repo%3Acryptuon%2Fdfpn+repo%3Acryptuon%2Fmobymarket+is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22&type=issues)
+- **Python: agents, data and protocols**: [polybot, dgbit, mentat, datamgmtnode, commit-reveal, solanalm and tesseract](https://github.com/search?q=repo%3Acryptuon%2Fpolybot+repo%3Acryptuon%2Fdgbit+repo%3Acryptuon%2Fmentat+repo%3Acryptuon%2Fdatamgmtnode+repo%3Acryptuon%2Fcommit-reveal+repo%3Acryptuon%2Fsolanalm+repo%3Acryptuon%2Ftesseract+is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22&type=issues)
+- **Benchmarks**: measure a performance or compression claim reproducibly, or correct it: [`benchmark` issues](https://github.com/search?q=org%3Acryptuon+is%3Aissue+is%3Aopen+label%3Abenchmark&type=issues)
+- **No code: curated lists**: add a project you know to one of our four awesome lists: [list issues](https://github.com/search?q=repo%3Acryptuon%2Fawesome-validator-key-security+repo%3Acryptuon%2Fawesome-evm-implementations+repo%3Acryptuon%2Fawesome-cross-chain-interoperability+repo%3Acryptuon%2Fawesome-smart-contract-languages+is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22&type=issues)
+
+#### Finished one? Try a second project
+
+Some projects share code or skills, so your first one gives you a head start on the next:
+
+- **solanavault → blockchain-compression**: solanavault stores Solana blocks through the blockchain-compression crate.
+- **streamsync → blockchain-compression**: an open issue proposes reusing the same crate in streamsync's storage ([streamsync#38](https://github.com/cryptuon/streamsync/issues/38)).
+- **nklave → awesome-validator-key-security**: the list covers remote signers, nklave included, and an open issue builds nklave's comparison page from it ([nklave#57](https://github.com/cryptuon/nklave/issues/57)).
+- **solscript ↔ stxscript**: both compile a familiar language to a smart-contract target (Solidity to Anchor, TypeScript-style to Clarity), so the compiler skills carry over.
+- **polybot ↔ dgbit**: both are Python trading frameworks that default to paper trading or dry-run.
+
+[`integration` issues](https://github.com/search?q=org%3Acryptuon+is%3Aissue+is%3Aopen+label%3Aintegration&type=issues) connect a project to another project or tool. Once you have a merged pull request, you can add yourself to **[Cryptuon talent](https://github.com/cryptuon/talent)**, which links your merged work. Tips on making your work count: **[STANDING-OUT.md](https://github.com/cryptuon/.github/blob/main/STANDING-OUT.md)**.
+
 #### Contributors wall
 
 Everyone who has opened a pull request or landed a commit in a Cryptuon project:

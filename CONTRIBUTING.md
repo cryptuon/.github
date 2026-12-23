@@ -24,6 +24,9 @@ Labels tell you how ready an issue is for outside help:
 | `help wanted` | The maintainers would welcome a contribution. |
 | `agent-ready` | The issue names the files involved and has clear "Done when" criteria, so a coding agent (or a person who likes a precise brief) can pick it up. |
 | `benchmark` | Measure a performance or compression claim reproducibly, or correct it. |
+| `integration` | Connects a project to another Cryptuon project or to an outside tool. A good second issue once you know one codebase. |
+
+Not sure where to begin? The org profile groups open issues into tracks (compilers and VMs, Rust infrastructure, Python, benchmarks, curated lists) and suggests a second project that shares code or skills with your first: see [Pick a track](https://github.com/cryptuon).
 
 Some issues are deliberately left without these labels. They usually need a decision from the maintainers, access to deployment keys, or a protocol design choice.
 
@@ -65,6 +68,12 @@ Every pull request gets a review from the maintainer. Contributors are credited 
 ### Agent-assisted contributions
 
 Pull requests written with the help of a coding agent are welcome. You are responsible for the change: read it, understand it, run the tests, and be ready to answer review questions about it. Mention in the PR that an agent helped.
+
+## Credit
+
+- Everyone with a merged or open pull request appears on the contributors wall on the [organization page](https://github.com/cryptuon) and in [CONTRIBUTORS.md](CONTRIBUTORS.md), and contributors are credited in release notes.
+- Once you have a merged pull request, you can add yourself to [Cryptuon talent](https://github.com/cryptuon/talent) ([how to join](https://github.com/cryptuon/talent/blob/main/JOINING.md)). Your page links your merged pull requests.
+- Want your work to count for more? Read [Standing out as a Cryptuon contributor](STANDING-OUT.md).
 
 ## Becoming a regular contributor
 
