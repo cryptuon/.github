@@ -21,7 +21,7 @@ Keep comments specific: "I'd like to take this" plus a two-line plan is better t
 
 ## 3. Contributor team
 
-Cryptuon has a `contributors` team with triage access on public repositories: members can label, assign and close issues and are asked to review RFCs. The bar is four merged pull requests in Cryptuon projects; see [Becoming a regular contributor](CONTRIBUTING.md#becoming-a-regular-contributor). Reviews and helpful answers count in your favour too.
+Regular contributors get triage access per repository: once you have four merged pull requests, you're invited to the `contrib-<project>` team of each project where your work merged, so you can label, assign and close that project's issues and review its RFCs. See [Becoming a regular contributor](CONTRIBUTING.md#becoming-a-regular-contributor). Reviews and helpful answers count in your favour too.
 
 ## 4. Put it on your CV
 
