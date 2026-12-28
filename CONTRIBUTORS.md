@@ -53,6 +53,7 @@ Want to be on this list? Pick an issue from the [roadmap board](https://github.c
 | <img src="https://github.com/zakehowell.png?size=48" width="24" height="24" alt=""> | [zakehowell](https://github.com/zakehowell) | 1 | 0 | 1 | 0 | [stxscript](https://github.com/cryptuon/stxscript) |
 | <img src="https://github.com/dhyabi2.png?size=48" width="24" height="24" alt=""> | [dhyabi2](https://github.com/dhyabi2) | 0 | 1 | 0 | 1 | [polybot](https://github.com/cryptuon/polybot) |
 | <img src="https://github.com/12Moonlight.png?size=48" width="24" height="24" alt=""> | [12Moonlight](https://github.com/12Moonlight) | 0 | 1 | 0 | 0 | [polybot](https://github.com/cryptuon/polybot) |
+| <img src="https://github.com/devkappiushon.png?size=48" width="24" height="24" alt=""> | [devkappiushon](https://github.com/devkappiushon) | 0 | 1 | 0 | 0 | [commit-reveal](https://github.com/cryptuon/commit-reveal) |
 | <img src="https://github.com/feige7007.png?size=48" width="24" height="24" alt=""> | [feige7007](https://github.com/feige7007) | 0 | 1 | 0 | 0 | [datamgmtnode](https://github.com/cryptuon/datamgmtnode) |
 | <img src="https://github.com/Kanzlemar.png?size=48" width="24" height="24" alt=""> | [Kanzlemar](https://github.com/Kanzlemar) | 0 | 1 | 0 | 0 | [sarpoy](https://github.com/cryptuon/sarpoy) |
 | <img src="https://github.com/ZweeTy23.png?size=48" width="24" height="24" alt=""> | [ZweeTy23](https://github.com/ZweeTy23) | 0 | 1 | 0 | 0 | [commit-reveal](https://github.com/cryptuon/commit-reveal) |
